@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X, Globe, LogIn } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { Lang } from "@/i18n/translations";
 import logo from "@/assets/logo.png";
@@ -99,6 +100,14 @@ const Navbar = () => {
               </div>
             )}
           </div>
+
+          <Link
+            to="/platform/login"
+            className="ml-1 flex items-center gap-1.5 text-sm font-semibold text-primary border border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all rounded-lg px-3 py-1.5"
+          >
+            <LogIn size={15} />
+            Login
+          </Link>
         </div>
 
         <button className="md:hidden text-foreground" onClick={() => setOpen(!open)}>
@@ -132,6 +141,17 @@ const Navbar = () => {
                 {l.flag} {l.label}
               </button>
             ))}
+          </div>
+
+          <div className="px-6 pt-3 pb-1">
+            <Link
+              to="/platform/login"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              <LogIn size={16} />
+              Login
+            </Link>
           </div>
         </div>
       )}
