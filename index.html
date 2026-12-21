@@ -51,6 +51,15 @@
           </div>
         </div>
       </div>
+      <script>
+        // The shell above is only meant for the public landing page ("/"). On any other
+        // route (e.g. /platform/teacher) it briefly flashes before React takes over —
+        // hide it immediately so deep links don't show the marketing hero first.
+        if (location.pathname !== '/') {
+          document.querySelector('.shell-nav').style.display = 'none';
+          document.querySelector('.shell-hero').style.display = 'none';
+        }
+      </script>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

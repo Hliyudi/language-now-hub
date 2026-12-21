@@ -14,7 +14,9 @@ function getInitialLang(): Lang {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "en" || saved === "es" || saved === "pt") return saved;
-  } catch {}
+  } catch {
+    return DEFAULT_LANG;
+  }
   return DEFAULT_LANG;
 }
 
@@ -25,7 +27,11 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
-    try { localStorage.setItem(STORAGE_KEY, l); } catch {}
+    try {
+      localStorage.setItem(STORAGE_KEY, l);
+    } catch {
+      // Storage can be unavailable in private modes; language still updates in memory.
+    }
   }, []);
 
   const t = (key: string) => translations[lang][key] ?? key;
